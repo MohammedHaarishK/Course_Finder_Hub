@@ -1,69 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Registration</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Details</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
 
-  <style>
-    body{
-      font-family:Arial,sans-serif;
-      background:#111827;
-      color:#fff;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      height:100vh;
-      margin:0;
-    }
-    .box{
-      background:#1f2937;
-      padding:30px;
-      border-radius:10px;
-      width:350px;
-    }
-    input{
-      width:100%;
-      padding:10px;
-      margin:8px 0;
-      border:none;
-      border-radius:5px;
-    }
-    button{
-      width:100%;
-      padding:12px;
-      background:#10b981;
-      color:white;
-      border:none;
-      border-radius:5px;
-      cursor:pointer;
-      margin-top:10px;
-    }
-  </style>
+body{
+    background:#0f172a;
+    color:#fff;
+}
+
+header{
+    background:#111827;
+    padding:18px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.banner{
+    height:220px;
+    background:linear-gradient(135deg,#2563eb,#14b8a6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    font-weight:bold;
+}
+
+.content{
+    padding:25px;
+}
+
+.category{
+    display:inline-block;
+    background:#2563eb;
+    padding:6px 14px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:20px 0;
+}
+
+.box{
+    background:#334155;
+    padding:12px 18px;
+    border-radius:10px;
+}
+
+.desc{
+    margin:20px 0;
+    line-height:1.7;
+    color:#d1d5db;
+}
+
+button{
+    background:#10b981;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#059669;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.back:hover{
+    text-decoration:underline;
+}
+</style>
 </head>
+
 <body>
 
-<div class="box">
-  <h2>Course Registration</h2>
+<header>
+📘 Course Details
+</header>
 
-  <input type="text" id="name" placeholder="Name">
-  <input type="email" id="email" placeholder="Email">
-  <input type="text" id="course" placeholder="Course Name">
+<div class="container">
 
-  <button onclick="register()">Register</button>
+<div class="card">
 
-  <p id="msg"></p>
+<div class="banner" id="courseIcon">
+CF
 </div>
 
-<script>
-const supabaseUrl="YOUR_SUPABASE_URL";
-const supabaseKey="YOUR_SUPABASE_ANON_KEY";
+<div class="content">
 
-const supabase=window.supabase.createClient(supabaseUrl,supabaseKey);
+<div class="category" id="courseCategory">
+Category
+</div>
 
-async function register(){
+<h1 id="courseTitle">
+Loading...
+</h1>
 
-const name=document.getElementById("name").value;
-const email
+<div class="info">
+
+<div class="box">
+👨‍🏫
+<span id="courseInstructor"></span>
+</div>
+
+<div class="box">
+⭐
+<span id="courseRating"></span>
+</div>
+
+<div class="box">
+💰
+<span id="coursePrice"></span>
+</div>
+
+<div class="box">
+🎓
+<span id="courseLevel"></span>
+</div>
+
+</div>
+
+<p class="desc" id="courseDescription">
+Loading course details...
+</p>
+
+<button id="registerBtn">
+Register Now
+</button>
+
+<br>
+
+<a href="index.html" class="back">
+⬅ Back to Courses
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="course.js"></script>
+
+</body>
+</html>
