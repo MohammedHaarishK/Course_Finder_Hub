@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registration</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <style>
+    body{
+      font-family:Arial,sans-serif;
+      background:#111827;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+    .box{
+      background:#1f2937;
+      padding:30px;
+      border-radius:10px;
+      width:350px;
+    }
+    input{
+      width:100%;
+      padding:10px;
+      margin:8px 0;
+      border:none;
+      border-radius:5px;
+    }
+    button{
+      width:100%;
+      padding:12px;
+      background:#10b981;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Course Registration</h2>
+
+  <input type="text" id="name" placeholder="Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="text" id="course" placeholder="Course Name">
+
+  <button onclick="register()">Register</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+const supabaseUrl="YOUR_SUPABASE_URL";
+const supabaseKey="YOUR_SUPABASE_ANON_KEY";
+
+const supabase=window.supabase.createClient(supabaseUrl,supabaseKey);
+
+async function register(){
+
+const name=document.getElementById("name").value;
+const email
